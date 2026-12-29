@@ -41,6 +41,11 @@ Python uses `unittest-xml-reporting`, Node its native reporter, Android Gradle J
 GitHub Checks and collapsible summaries. Internal jobs call it directly; fork PRs use trusted
 `workflow_run`. It parses artifacts without running PR code; missing XML cannot turn a failed
 job into success. Signed-release JVM results are separate.
+
+The `Protect Main` ruleset requires the CI jobs that run the suites. Keep the
+`Test results · Python` and `Test results · n8n` reports optional because CI
+only publishes them when their suites run.
+
 [pr-artifacts-description.yml](../../.github/workflows/pr-artifacts-description.yml) runs from
 the default branch and updates only the marked APK-link block after successful CI, preserving
 other PR text and rejecting stale heads/runs. It neither executes PR code nor posts comments.
