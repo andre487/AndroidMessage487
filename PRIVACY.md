@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: November 23, 2026.
+Last updated: December 29, 2026.
 
 Message487 forwards selected notifications and new incoming SMS to a webhook you configure.
 Notification events can include titles, text, image attachments and optional avatars or app icons.
@@ -99,6 +99,7 @@ copies held by your email provider remain subject to that provider's retention p
 Your selected endpoint receives event text, an event ID, installation ID, device code, timestamp,
 schema version, event type, source package identifier and source display name. Notifications add
 a title and available image attachments, encoded as JPEG or PNG in Base64; SMS add the sender address.
+Notification events also send the Android notification key to your endpoint. The key can contain a tag set by the source app, which may include an identifier.
 Image format and JPEG quality are configurable in Sources (default JPEG, quality 80%).
 Avatars and source app icons are sent only when their separate switches in Sources are enabled
 (both off by default). The avatar is the latest available sender avatar or notification large icon.

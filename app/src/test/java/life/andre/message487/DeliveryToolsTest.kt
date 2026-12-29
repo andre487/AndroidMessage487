@@ -61,7 +61,7 @@ class DeliveryToolsTest {
         assertThrows(Exception::class.java) { readSettingsFile(byteArrayOf(0xc3.toByte(), 0x28).inputStream()) }
     }
 
-    @Test fun `channel ids survive Android capture persistence and retry and have sms and test defaults`() {
+    @Test fun `notification metadata survives capture and retry and is scoped by message type`() {
         val app = RuntimeEnvironment.getApplication() as UiTestApplication
         val notification = Notification.Builder(app, "bank-alerts").setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("Payment").setContentText("Synthetic amount").build()
@@ -72,10 +72,17 @@ class DeliveryToolsTest {
         val event = app.graph.notificationEvent(captured, source)
         assertEquals("sms", JSONObject(event.copy(messageType = "sms").toJson()).getString("channel_id"))
         assertEquals("test", JSONObject(event.copy(messageType = "test").toJson()).getString("channel_id"))
+        val update = app.graph.notificationEvent(captured.copy(text = "Archived", postedAt = 2345), source)
+        assertNotEquals(event.eventId, update.eventId)
+        assertEquals(sbn.key, JSONObject(update.toJson()).getString("notification_key"))
+        for (type in listOf("sms", "test")) {
+            assertFalse(JSONObject(event.copy(messageType = type).toJson()).has("notification_key"))
+        }
         val queue = app.graph.outbox
         assertTrue(queue.enqueue(event, source))
         assertFalse(app.graph.sendPreview(event, source.copy(notificationDeduplication = true)))
         val first = requireNotNull(queue.beginAttempt(event.eventId))
+        assertEquals(sbn.key, JSONObject(first.request.json).getString("notification_key"))
         assertEquals("bank-alerts", JSONObject(first.request.json).getString("channel_id"))
         queue.finish(event.eventId, first.token, DeliveryResult(event.eventId, DeliveryStatus.NETWORK_ERROR))
         val retry = requireNotNull(queue.beginAttempt(event.eventId))

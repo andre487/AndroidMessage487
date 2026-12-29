@@ -145,6 +145,7 @@ Example notification body:
 | `device_code` | Editable device label |
 | `message_type` | `test`, `notification` or `sms` |
 | `channel_id` | String: Android notification channel ID, `sms` for SMS, `test` for tests; match with `source`. May be absent in older queued events or notifications without a channel ID. |
+| `notification_key` | Optional Android notification key. Use it with `device_id` to group updates to a notification. Apps can reuse the key later. Use `event_id` to identify repeat deliveries. SMS, test events and older queued events omit this field. |
 | `occurred_at` | Event timestamp in ISO 8601 format |
 | `source` / `source_name` | Source package / app name; SMS uses source `android` |
 | `title` | Notification title; absent for SMS and tests |
