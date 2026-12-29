@@ -154,6 +154,8 @@ MessagingStyle одного уведомления, а не Android album ID. Bi
 
 ## Проверка синтетическими данными
 
+Чтобы отправить пример уведомления с полем `notification_key`, используйте [notification.json](../../examples/n8n/payloads/notification.json).
+
 [text.json](../../examples/n8n/payloads/text.json) подходит всем уровням,
 [images.json](../../examples/n8n/payloads/images.json) — уровням с картинками. PNG — синтетические цветные
 прямоугольники. Из корня репозитория выполните запрос на **свой** Production URL:

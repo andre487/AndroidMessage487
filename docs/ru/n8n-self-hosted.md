@@ -137,6 +137,7 @@ debug-сборке. На физическом телефоне `localhost` об�
   "device_id": "43b55766-95b6-40b8-8f4f-c0240f547914",
   "device_code": "personal-phone",
   "message_type": "notification",
+  "notification_key": "0|org.example.chat|42|demo|10123",
   "occurred_at": "2026-09-09T09:00:00Z",
   "source": "org.example.chat",
   "source_name": "Example Chat",

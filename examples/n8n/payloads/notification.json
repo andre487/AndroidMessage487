@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "example-notification-001",
+  "device_id": "example-installation",
+  "device_code": "example-phone",
+  "message_type": "notification",
+  "occurred_at": "2026-01-01T12:00:00Z",
+  "source": "org.example.demo",
+  "source_name": "Example App",
+  "text": "Synthetic notification",
+  "notification_key": "0|org.example.demo|42|demo|10123"
+}

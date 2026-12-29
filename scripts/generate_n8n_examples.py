@@ -492,6 +492,13 @@ def payloads():
         )
     return {
         'text': event,
+        'notification': {
+            **event,
+            'event_id': 'example-notification-001',
+            'message_type': 'notification',
+            'notification_key': '0|org.example.demo|42|demo|10123',
+            'text': 'Synthetic notification',
+        },
         'images': {**event, 'event_id': 'example-images-001', 'images': images},
     }
 
