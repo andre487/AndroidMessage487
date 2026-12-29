@@ -151,6 +151,8 @@ respect image settings, and are deliberately exempt from phone content deduplica
 
 ## Verify with synthetic data
 
+Use [notification.json](../../examples/n8n/payloads/notification.json) to send a sample notification with a `notification_key`.
+
 Use [text.json](../../examples/n8n/payloads/text.json) for every level and
 [images.json](../../examples/n8n/payloads/images.json) for image-enabled levels. The PNGs are
 synthetic colored rectangles. Set your own Production URL and token, then run from the repo root:
