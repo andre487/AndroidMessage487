@@ -90,7 +90,7 @@ class MessageGraph internal constructor(private val context: Application) {
         config.deviceId, config.deviceCode, sources.resolve(notification.packageName),
         occurredAt = Instant.ofEpochMilli(notification.postedAt).toString(),
         messageType = "notification", text = notification.text, title = notification.title,
-        images = notification.images, channelId = notification.channelId,
+        images = notification.images, channelId = notification.channelId, notificationKey = notification.key,
     )
 
     internal fun previewTest(config: ForwardingSettings, options: TestMessageOptions) = MessageEvent(

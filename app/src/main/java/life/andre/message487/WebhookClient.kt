@@ -35,6 +35,7 @@ data class MessageEvent(
     val sender: String? = null,
     val images: List<NotificationImage> = emptyList(),
     val channelId: String? = null,
+    val notificationKey: String? = null,
 ) {
     /** Image bytes are appended separately by QueuedRequest.writeTo to keep the body streaming. */
     fun toJson(): String = JSONObject()
@@ -49,6 +50,7 @@ data class MessageEvent(
         .put("text", text)
         .put("title", title)
         .put("sender", sender)
+        .put("notification_key", notificationKey.takeIf { messageType == "notification" })
         .put("channel_id", when (messageType) { "sms" -> "sms"; "test" -> "test"; else -> channelId })
         .toString()
 }
